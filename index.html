@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RescuMe - Premium Roadside Assistance & GPS Live Tracker</title>
+  <meta name="description" content="Get fast, high-quality, real-time tracked roadside assistance in seconds. Towing, battery jump, tire swaps, lockout, and fuel dispatch.">
+  
+  <!-- CSS Stylesheets in dependency order -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Background Ambient Glow effects -->
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow-secondary"></div>
+
+  <!-- Main Unified App Frame -->
+  <div id="app-root">
+    
+    <!-- Glass Header Navigation -->
+    <header class="glass-header">
+      <div class="nav-container">
+        <!-- Logo Brand -->
+        <a href="#" class="brand-logo" onclick="event.preventDefault();">
+          <div class="brand-icon">
+            <!-- Rescue Tow/Emergency Icon -->
+            <svg viewBox="0 0 24 24">
+              <path d="M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z"/>
+            </svg>
+          </div>
+          <div class="brand-logo-text">Rescu<span>Me</span></div>
+        </a>
+
+        <!-- Customer Menu Navigation (Hidden in Provider view) -->
+        <ul class="nav-links" id="view-customer-nav">
+          <li><a href="#" class="nav-link active" data-view="dashboard">Request Help</a></li>
+          <li><a href="#" class="nav-link" data-view="garage">My Garage</a></li>
+          <li><a href="#" class="nav-link" data-view="history">Past Services</a></li>
+        </ul>
+
+        <!-- Action Items (Role Slider, Settings) -->
+        <div class="nav-actions">
+          
+          <!-- Role Toggler Slider -->
+          <div class="role-switcher">
+            <div class="role-slider" id="role-btn-slider"></div>
+            <button class="role-btn active" id="btn-role-customer">
+              Driver
+            </button>
+            <button class="role-btn" id="btn-role-provider">
+              Rescue Pro
+            </button>
+          </div>
+
+          <!-- Theme toggle -->
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Theme">
+            <!-- Inserted dynamically via app.js -->
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport Section -->
+    <main class="app-content" id="app-viewport">
+
+      <!-- ========================================== -->
+      <!-- VIEW A: CUSTOMER (DRIVER) MODE FRAME       -->
+      <!-- ========================================== -->
+      <div class="app-view" id="frame-customer-role">
+        
+        <!-- 1. DASHBOARD VIEW (REQUEST WIZARD / LIVE TRACKER / RATING) -->
+        <div id="customer-panel-dashboard">
+          
+          <!-- SUB-VIEW 1.A: ROADSIDE DISPATCH WIZARD -->
+          <div class="glass-panel" id="cust-dashboard-pane">
+            <div style="text-align: center; margin-bottom: 2rem;">
+              <h1 class="text-gradient" style="font-size: var(--text-3xl); margin-bottom: 0.5rem;">Need Roadside Assistance?</h1>
+              <p style="color: var(--text-secondary);">Select a service category and pinpoint your breakdown coordinates below.</p>
+            </div>
+
+            <!-- Wizard Step Nodes -->
+            <div class="wizard-progress">
+              <div class="wizard-progress-bar"></div>
+              <div class="wizard-step-node active">1</div>
+              <div class="wizard-step-node">2</div>
+              <div class="wizard-step-node">3</div>
+              <div class="wizard-step-node">4</div>
+            </div>
+
+            <!-- STEP 1: Select Service Breakdown -->
+            <div class="wizard-panel active-panel" id="cust-step-1">
+              <h3 style="margin-bottom: 1.25rem; text-align: center;">What seems to be the problem?</h3>
+              <div class="service-grid">
+                
+                <div class="service-card" data-service="tow">
+                  <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19,8.5V11H22V13H19V15.5L15.5,12L19,8.5M2,14H4A2,2 0 0,0 6,16A2,2 0 0,0 8,14H16A2,2 0 0,0 18,16A2,2 0 0,0 20,14H21V11H13V9H10V11H5V13H2V14M6,17A1,1 0 0,1 5,16A1,1 0 0,1 6,15A1,1 0 0,1 7,16A1,1 0 0,1 6,17M18,17A1,1 0 0,1 17,16A1,1 0 0,1 18,15A1,1 0 0,1 19,16A1,1 0 0,1 18,17Z"/></svg>
+                  </div>
+                  <div class="service-name">Emergency Tow</div>
+                  <p class="service-desc">Flatbed dispatch to nearest repair center. From $120.</p>
+                </div>
+
+                <div class="service-card" data-service="battery">
+                  <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M16,20H8V6H16M15.5,2H14V4H10V2H8.5A1.5,1.5 0 0,0 7,3.5V20.5A1.5,1.5 0 0,0 8.5,22H15.5A1.5,1.5 0 0,0 17,20.5V3.5A1.5,1.5 0 0,0 15.5,2M11,14V11H13V14H16V16H13V19H11V16H8V14H11Z"/></svg>
+                  </div>
+                  <div class="service-name">Battery Jump</div>
+                  <p class="service-desc">Professional diagnostic test and battery charge. From $75.</p>
+                </div>
+
+                <div class="service-card" data-service="tire">
+                  <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9Z"/></svg>
+                  </div>
+                  <div class="service-name">Flat Tire</div>
+                  <p class="service-desc">Jack up car and swap flat with your vehicle's spare. From $65.</p>
+                </div>
+
+                <div class="service-card" data-service="fuel">
+                  <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M18,18.5A1.5,1.5 0 0,1 16.5,17A1.5,1.5 0 0,1 18,15.5A1.5,1.5 0 0,1 19.5,17A1.5,1.5 0 0,1 18,18.5M19.5,9.5L17,7V4.5H12V3H10V4.5H5V19.5A1.5,1.5 0 0,0 6.5,21H17.5A1.5,1.5 0 0,0 19,19.5V12C20.5,12 21,11 21,9.5C21,8.3 20.3,8.7 19.5,9.5M17,19.5H7V6.5H17V19.5Z"/></svg>
+                  </div>
+                  <div class="service-name">Fuel Delivery</div>
+                  <p class="service-desc">Dispatch 2 gallons of unleaded or diesel fuel. From $45.</p>
+                </div>
+
+                <div class="service-card" data-service="lockout">
+                  <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12,17A2,2 0 0,0 14,15C14,13.89 13.1,13 12,13A2,2 0 0,0 10,15C10,16.1 10.9,17 12,17M18,8H17V6A5,5 0 0,0 12,1A5,5 0 0,0 7,6V8H6A2,2 0 0,0 4,10V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V10A2,2 0 0,0 18,8M9,6A3,3 0 0,1 12,3A3,3 0 0,1 15,6V8H9V6Z"/></svg>
+                  </div>
+                  <div class="service-name">Key Lockout</div>
+                  <p class="service-desc">Professional slim-jim lockout entry tools. From $80.</p>
+                </div>
+
+                <div class="service-card" data-service="mechanical">
+                  <div class="service-icon">
+                    <svg viewBox="0 0 24 24"><path d="M22.7,19L20.4,21.3C20,21.7 19.3,21.7 18.9,21.3L15.3,17.7L12.7,20.3L11.3,18.9L13.9,16.3L10.3,12.7C9.9,12.3 9.9,11.7 10.3,11.3L12.6,9C13,8.6 13.7,8.6 14.1,9L17.7,12.6L20.3,10L21.7,11.4L19.1,14L22.7,17.6C23.1,18 23.1,18.6 22.7,19M19.1,17.6L17.7,16.2L15.3,18.6L16.7,20L19.1,17.6M12,5C10.9,5 10,5.9 10,7C10,7.3 10.1,7.6 10.2,7.9L8.4,9.7C7.3,9.2 5.9,9.4 5.1,10.3L2.3,13.1C1.9,13.5 1.9,14.1 2.3,14.5L6.8,19L11.3,14.5C11.7,14.1 11.7,13.5 11.3,13.1L9.7,11.5L11.5,9.7C11.7,9.7 11.8,9.8 12,9.8C13.1,9.8 14,8.9 14,7.8C14,7.5 13.9,7.2 13.8,6.9L17.3,3.4C17.7,3 17.7,2.3 17.3,1.9L15.9,0.5C15.5,0.1 14.8,0.1 14.4,0.5L12,2.9L12,5M6.8,17.6L3.7,14.5L5.1,13.1L8.2,16.2L6.8,17.6Z"/></svg>
+                  </div>
+                  <div class="service-name">Mechanical Fail</div>
+                  <p class="service-desc">Diagnostics for engine heat, coolant leaks, error codes. From $95.</p>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- STEP 2: Choose Breakdown Vehicle -->
+            <div class="wizard-panel" id="cust-step-2">
+              <h3 style="margin-bottom: 1.25rem; text-align: center;">Select your stranded vehicle</h3>
+              <div style="max-width: 480px; margin: 0 auto;">
+                
+                <div class="form-group">
+                  <label for="wizard-vehicle-select">Registered Garage Cars</label>
+                  <select class="input-control" id="wizard-vehicle-select">
+                    <!-- Loaded dynamically via state.js / customer.js -->
+                  </select>
+                </div>
+
+                <div style="text-align: center; margin-top: 1.5rem;">
+                  <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: 0.5rem;">Car not in the list?</p>
+                  <button class="btn btn-secondary" onclick="RescuApp.switchCustomerView('garage')" style="font-size: var(--text-xs); padding: 0.5rem 1rem;">
+                    ⚙ Go Manage Garage
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- STEP 3: Pinpoint Breakdown Location on Interactive Map -->
+            <div class="wizard-panel" id="cust-step-3">
+              <h3 style="margin-bottom: 0.25rem; text-align: center;">Mark breakdown coordinate</h3>
+              <p style="text-align: center; color: var(--text-muted); font-size: var(--text-xs); margin-bottom: 1rem;">Click snap intersections inside the grid simulator mapping below.</p>
+              
+              <!-- Custom Canvas-based Map container -->
+              <div class="map-outer-container">
+                <canvas id="wizard-map-canvas"></canvas>
+                <div class="map-overlay-badge">
+                  <div class="pulse-dot"></div>
+                  Interactive GPS Grid Map
+                </div>
+              </div>
+
+              <div id="selected-location-details" class="glass-panel" style="background: rgba(0,0,0,0.15); border-radius: var(--radius-sm); padding: 0.75rem; text-align: center;">
+                <p style="color: var(--text-muted);">Please click on the map to pinpoint your location.</p>
+              </div>
+            </div>
+
+            <!-- STEP 4: Confirm request and submit -->
+            <div class="wizard-panel" id="cust-step-4">
+              <h3 style="margin-bottom: 1.25rem; text-align: center;">Review & Confirm Details</h3>
+              
+              <div style="max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+                
+                <div class="glass-panel" style="background: rgba(0,0,0,0.2); padding: 1.25rem; border-radius: var(--radius-sm); display: grid; gap: 0.75rem;">
+                  <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                    <span style="color: var(--text-secondary)">Requested Service:</span>
+                    <strong id="confirm-service-type">-</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                    <span style="color: var(--text-secondary)">Breakdown Vehicle:</span>
+                    <strong id="confirm-vehicle-details">-</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem;">
+                    <span style="color: var(--text-secondary)">GPS Position Name:</span>
+                    <strong id="confirm-location-details">-</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary)">Estimated Cost:</span>
+                    <strong style="color: var(--color-primary); font-size: var(--text-lg)" id="confirm-cost-value">-</strong>
+                  </div>
+                </div>
+
+                <!-- Add notes input -->
+                <div class="form-group">
+                  <label for="wizard-notes-input">Add extra breakdown details (Optional)</label>
+                  <textarea class="input-control" id="wizard-notes-input" style="height: 80px; resize: none; font-family: var(--font-family);" placeholder="E.g., Left headlight dead, flat tire is rear left side, parked near the gas station..."></textarea>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Back & Next Navigation controls -->
+            <div class="wizard-actions">
+              <button class="btn btn-secondary" id="cust-prev-btn" style="visibility: hidden;">
+                ← Back
+              </button>
+              <button class="btn btn-primary" id="cust-next-btn" disabled>
+                Next →
+              </button>
+              <button class="btn btn-primary" id="cust-submit-request-btn" style="display: none; background: linear-gradient(135deg, var(--color-success) 0%, #059669 100%);">
+                ✓ Dispatch Roadside Help
+              </button>
+            </div>
+
+          </div>
+
+          <!-- SUB-VIEW 1.B: CUSTOMER ACTIVE TRACKING PORTAL (Hidden until active request exists) -->
+          <div class="tracking-container" id="cust-tracking-pane" style="display: none;">
+            
+            <!-- Left Side: GPS Tracker Map & Chat -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              
+              <!-- Canvas tracking Map -->
+              <div class="glass-panel" style="padding: 1.25rem;">
+                <h3 style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                  <svg style="width: 24px; height: 24px; fill: var(--color-primary);" viewBox="0 0 24 24"><path d="M12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></svg>
+                  Real-time Service Operator Tracker
+                </h3>
+                
+                <div class="map-outer-container" style="height: 380px;">
+                  <canvas id="tracking-map-canvas"></canvas>
+                  <div class="map-overlay-badge">
+                    <div class="pulse-dot"></div>
+                    Active Dispatch Vector GPS
+                  </div>
+                </div>
+              </div>
+
+              <!-- Driver Chat box -->
+              <div class="glass-panel" style="padding: 1.25rem;">
+                <h4 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                  <svg style="width: 20px; height: 20px; fill: var(--color-primary);" viewBox="0 0 24 24"><path d="M20,2H4C2.9,2 2,2.9 2,4V22L6,18H20C21.1,18 22,17.1 22,16V4C22,2.9 21.1,2 20,2M20,16H5.17L4,17.17V4H20V16Z"/></svg>
+                  Emergency Operator Chat Room
+                </h4>
+                
+                <div class="chat-widget">
+                  <!-- Messages container -->
+                  <div class="chat-body" id="chat-messages-container">
+                    <!-- Populated dynamically via customer.js -->
+                  </div>
+                  
+                  <!-- Message submit footer -->
+                  <form class="chat-footer" id="chat-form-submit">
+                    <input type="text" class="chat-input" id="chat-input-text" placeholder="Send a message to your operator..." autocomplete="off">
+                    <button type="submit" class="chat-send-btn">
+                      <svg viewBox="0 0 24 24"><path d="M2,21L23,12L2,3V10L17,12L2,14V21Z"/></svg>
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Side: Step timelines and Rescuer contact cards -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              
+              <!-- Timeline status panel -->
+              <div class="glass-panel">
+                <h3>Job Progress Timeline</h3>
+                
+                <div class="tracking-timeline">
+                  
+                  <div class="tracking-timeline-step">
+                    <div class="tracking-timeline-icon">✓</div>
+                    <div class="tracking-timeline-info">
+                      <span class="tracking-timeline-title">Request Dispatched</span>
+                      <span class="tracking-timeline-desc">Coordinates matched in Los Angeles grid.</span>
+                    </div>
+                  </div>
+
+                  <div class="tracking-timeline-step">
+                    <div class="tracking-timeline-icon">2</div>
+                    <div class="tracking-timeline-info">
+                      <span class="tracking-timeline-title">Operator Assigned</span>
+                      <span class="tracking-timeline-desc">Assigned to RescuMe specialist.</span>
+                    </div>
+                  </div>
+
+                  <div class="tracking-timeline-step">
+                    <div class="tracking-timeline-icon">3</div>
+                    <div class="tracking-timeline-info">
+                      <span class="tracking-timeline-title">Truck In Transit</span>
+                      <span class="tracking-timeline-desc">Assisting truck is traveling on coordinates.</span>
+                    </div>
+                  </div>
+
+                  <div class="tracking-timeline-step">
+                    <div class="tracking-timeline-icon">4</div>
+                    <div class="tracking-timeline-info">
+                      <span class="tracking-timeline-title">Operator Arrived</span>
+                      <span class="tracking-timeline-desc">Specialist has arrived at breakdown vehicle.</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Rescuer professional bio card -->
+              <div class="glass-panel" id="tracking-operator-card">
+                <!-- Loaded dynamically via customer.js -->
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- SUB-VIEW 1.C: CUSTOMER RATING REVIEW PANEL (Visible once job completed) -->
+          <div class="glass-panel" id="cust-rating-pane" style="display: none; max-width: 480px; margin: 2rem auto; text-align: center;">
+            <div class="service-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--color-success); width: 70px; height: 70px; margin: 0 auto 1.5rem auto;">
+              <svg viewBox="0 0 24 24"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M10,17L5,12L6.41,10.59L10,14.17L17.59,6.58L19,8L10,17Z"/></svg>
+            </div>
+
+            <h2 id="rating-service-title">Breakdown Service Complete!</h2>
+            <p id="rating-operator-details" style="color: var(--text-secondary); margin-bottom: 0.25rem;">Your Operator: Marcus Vance</p>
+            <p id="rating-price-details" style="font-weight: 700; font-size: var(--text-base); color: var(--color-primary); margin-bottom: 1.5rem;">Final Bill: $85.00</p>
+            
+            <div style="border-top: var(--border-width) solid var(--glass-border); padding-top: 1.5rem; margin-bottom: 1.5rem;">
+              <h4 style="margin-bottom: 0.75rem;">Rate your rescue professional</h4>
+              
+              <!-- Stars -->
+              <div class="star-rating-select" style="font-size: var(--text-3xl); cursor: pointer; display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; color: var(--text-muted);">
+                <span data-rating="1">☆</span>
+                <span data-rating="2">☆</span>
+                <span data-rating="3">☆</span>
+                <span data-rating="4">☆</span>
+                <span data-rating="5">☆</span>
+              </div>
+
+              <!-- Notes feedback -->
+              <div class="form-group" style="text-align: left;">
+                <label for="rating-feedback-text">Leave feedback review (Optional)</label>
+                <textarea class="input-control" id="rating-feedback-text" style="height: 70px; resize: none; font-family: var(--font-family);" placeholder="E.g., Fast response time, very helpful, got me back on the road in minutes!"></textarea>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="submit-feedback-btn" disabled style="width: 100%;">
+              Submit Review & Back to Dashboard
+            </button>
+          </div>
+
+        </div>
+
+        <!-- 2. GARAGE VIEW PANEL -->
+        <div id="customer-panel-garage" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div>
+              <h1 class="text-gradient">My Vehicles Garage</h1>
+              <p style="color: var(--text-secondary);">Manage your vehicle details for faster emergency dispatches.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-add-vehicle-toggle">+ Add New Vehicle</button>
+          </div>
+
+          <!-- Inline Register Form -->
+          <div class="glass-panel" id="garage-form-pane" style="display: none; max-width: 580px; margin: 0 auto 2rem auto;">
+            <h3 style="margin-bottom: 1.25rem;">Register New Vehicle</h3>
+            <form id="add-vehicle-form">
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                
+                <div class="form-group">
+                  <label for="veh-make">Make / Manufacturer</label>
+                  <input type="text" class="input-control" id="veh-make" placeholder="E.g., Tesla, Ford, Toyota" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="veh-model">Model</label>
+                  <input type="text" class="input-control" id="veh-model" placeholder="E.g., Model 3, F-150, Camry" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="veh-year">Manufacture Year</label>
+                  <input type="number" class="input-control" id="veh-year" placeholder="E.g., 2021" min="1950" max="2027" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="veh-color">Body Color</label>
+                  <input type="text" class="input-control" id="veh-color" placeholder="E.g., Matte Black, Red" required>
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label for="veh-plate">License Plate</label>
+                  <input type="text" class="input-control" id="veh-plate" placeholder="E.g., ABC-1234" required>
+                </div>
+
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; gap: 1rem; border-top: var(--border-width) solid var(--glass-border); padding-top: 1rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">✓ Register Vehicle</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Vehicles list cards container -->
+          <div class="vehicle-grid" id="garage-list-container">
+            <!-- Loaded dynamically via state.js / customer.js -->
+          </div>
+        </div>
+
+        <!-- 3. SERVICE HISTORY LOG VIEW -->
+        <div id="customer-panel-history" style="display: none;">
+          <div style="margin-bottom: 2rem;">
+            <h1 class="text-gradient">Roadside History Log</h1>
+            <p style="color: var(--text-secondary);">Browse bills, invoices, operator details and past feedback details.</p>
+          </div>
+
+          <!-- History items stack -->
+          <div class="history-list" id="history-list-container">
+            <!-- Loaded dynamically via state.js / customer.js -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- VIEW B: PROVIDER (RESCUER) MODE FRAME      -->
+      <!-- ========================================== -->
+      <div class="app-view" id="frame-provider-role">
+        
+        <div class="provider-dashboard-grid">
+          
+          <!-- Column 1: Job board dispatcher or Active Job control panel -->
+          <div class="glass-panel" id="provider-job-board-container" style="min-height: 480px;">
+            <!-- Loaded dynamically via provider.js depending on active job status -->
+          </div>
+
+          <!-- Column 2: Stats & Analytics dashboards -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            
+            <!-- Quick Counters -->
+            <div class="glass-panel" style="padding: 1.5rem 1.25rem;">
+              <h3 style="margin-bottom: 1.25rem; font-size: var(--text-lg)">Marcus Vance Stats</h3>
+              
+              <div class="analytics-stats">
+                <div class="analytics-stat-card">
+                  <div class="analytics-stat-val" id="prov-stat-jobs">0</div>
+                  <div class="analytics-stat-label">Resolved</div>
+                </div>
+                <div class="analytics-stat-card">
+                  <div class="analytics-stat-val" id="prov-stat-earnings">$0</div>
+                  <div class="analytics-stat-label">Earnings</div>
+                </div>
+                <div class="analytics-stat-card" style="grid-column: 1 / -1;">
+                  <div class="analytics-stat-val" id="prov-stat-rating">5.0 ★</div>
+                  <div class="analytics-stat-label">Rating Average</div>
+                </div>
+              </div>
+
+              <div style="background: rgba(0,0,0,0.15); border-radius: var(--radius-sm); padding: 0.75rem; font-size: var(--text-xs); border: 1px solid var(--glass-border);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                  <span style="color: var(--text-secondary);">Avg Response time:</span>
+                  <strong>14.2 mins</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-secondary);">Dispatched Vehicle:</span>
+                  <strong>Truck #408 (Flatbed)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service Distribution Chart -->
+            <div class="glass-panel" style="padding: 1.5rem 1.25rem;">
+              <h3 style="margin-bottom: 0.25rem; font-size: var(--text-lg)">Breakdown Share</h3>
+              <p style="color: var(--text-muted); font-size: var(--text-xs); margin-bottom: 1rem;">Service categories distribution logs.</p>
+              
+              <!-- Custom built CSS-bars chart -->
+              <div class="analytics-chart-container">
+                
+                <div class="analytics-chart-bar-wrapper">
+                  <div class="analytics-chart-bar" id="chart-bar-tow" style="height: 0%;" data-value="0"></div>
+                  <div class="analytics-chart-label">Tow</div>
+                </div>
+
+                <div class="analytics-chart-bar-wrapper">
+                  <div class="analytics-chart-bar" id="chart-bar-battery" style="height: 0%;" data-value="0"></div>
+                  <div class="analytics-chart-label">Batt</div>
+                </div>
+
+                <div class="analytics-chart-bar-wrapper">
+                  <div class="analytics-chart-bar" id="chart-bar-tire" style="height: 0%;" data-value="0"></div>
+                  <div class="analytics-chart-label">Tire</div>
+                </div>
+
+                <div class="analytics-chart-bar-wrapper">
+                  <div class="analytics-chart-bar" id="chart-bar-fuel" style="height: 0%;" data-value="0"></div>
+                  <div class="analytics-chart-label">Fuel</div>
+                </div>
+
+                <div class="analytics-chart-bar-wrapper">
+                  <div class="analytics-chart-bar" id="chart-bar-lockout" style="height: 0%;" data-value="0"></div>
+                  <div class="analytics-chart-label">Lock</div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Global Toast Notifications Stack -->
+    <div id="toast-container"></div>
+
+    <!-- Sticky Glass Footer -->
+    <footer class="glass-footer">
+      <div class="footer-container footer-content">
+        <div>
+          <strong>RescuMe App</strong> - Pair programmed in vanilla HTML/CSS/JS.
+        </div>
+        <div class="footer-links">
+          <a href="#" class="footer-link" onclick="event.preventDefault(); showToast('Emergency Hotline', 'Phone assistance: +1 (800) 555-HELP', 'info');">Emergency Hotline</a>
+          <a href="#" class="footer-link" onclick="event.preventDefault(); showToast('Help Center', 'Help manual loaded.', 'info');">Help Center</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Core JavaScript modules -->
+  <script src="js/state.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/customer.js"></script>
+  <script src="js/provider.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
